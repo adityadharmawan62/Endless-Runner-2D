@@ -101,7 +101,7 @@
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
       } else {
-        // Desktop style: Kalkulasi otomatis rasio 9:16 menyesuaikan tinggi browser
+        // Desktop style: Kalkulasi otomatis rasio 9:16
         function resizeDesktop() {
           var targetRatio = 9 / 16;
           var windowHeight = window.innerHeight;
@@ -110,19 +110,23 @@
           var canvasWidth = windowHeight * targetRatio;
           var canvasHeight = windowHeight;
 
-          // Antisipasi jika user me-resize jendela browser menjadi sangat sempit (portrait)
+          // Antisipasi jika ukuran window browser sangat sempit
           if (canvasWidth > windowWidth) {
             canvasWidth = windowWidth;
             canvasHeight = windowWidth / targetRatio;
           }
 
-          canvas.style.width = canvasWidth + "px";
-          canvas.style.height = canvasHeight + "px";
+          // KUNCI MUTLAK: Gunakan setProperty dengan 'important' agar tidak ditimpa oleh style.css bawaan Unity saat fullscreen
+          canvas.style.setProperty('width', canvasWidth + 'px', 'important');
+          canvas.style.setProperty('height', canvasHeight + 'px', 'important');
         }
 
-        // Panggil saat pertama kali load dan setiap kali ukuran window berubah
         resizeDesktop();
         window.addEventListener('resize', resizeDesktop);
+        
+        // Memaksa kalkulasi ulang saat layar berganti ke mode fullscreen
+        document.addEventListener('fullscreenchange', resizeDesktop);
+        document.addEventListener('webkitfullscreenchange', resizeDesktop);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
