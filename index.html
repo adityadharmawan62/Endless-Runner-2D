@@ -13,7 +13,7 @@
         padding: 0;
         width: 100%;
         height: 100%;
-        background-color: #1a1a1a; /* Warna background untuk ruang kosong di desktop */
+        background-color: #1a1a1a;
         overflow: hidden;
       }
       /* Membuat container flexible agar canvas selalu berada di tengah (Pillarboxing) */
@@ -34,10 +34,6 @@
         justify-content: center;
         z-index: 10;
       }
-      /* Sembunyikan footer saat mode fullscreen */
-      :fullscreen #unity-footer, :-webkit-full-screen #unity-footer { 
-        display: none; 
-      }
     </style>
   </head>
   <body>
@@ -52,7 +48,7 @@
       <div id="unity-warning"> </div>
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
+        <!-- Tombol Fullscreen Dihapus dari Sini -->
         <div id="unity-build-title">Car Runners</div>
       </div>
     </div>
@@ -116,17 +112,12 @@
             canvasHeight = windowWidth / targetRatio;
           }
 
-          // KUNCI MUTLAK: Gunakan setProperty dengan 'important' agar tidak ditimpa oleh style.css bawaan Unity saat fullscreen
           canvas.style.setProperty('width', canvasWidth + 'px', 'important');
           canvas.style.setProperty('height', canvasHeight + 'px', 'important');
         }
 
         resizeDesktop();
         window.addEventListener('resize', resizeDesktop);
-        
-        // Memaksa kalkulasi ulang saat layar berganti ke mode fullscreen
-        document.addEventListener('fullscreenchange', resizeDesktop);
-        document.addEventListener('webkitfullscreenchange', resizeDesktop);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
@@ -138,9 +129,7 @@
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
         }).then((unityInstance) => {
           document.querySelector("#unity-loading-bar").style.display = "none";
-          document.querySelector("#unity-fullscreen-button").onclick = () => {
-            unityInstance.SetFullscreen(1);
-          };
+          // Fungsi pemanggil fullscreen dihapus dari sini
         }).catch((message) => {
           alert(message);
         });
